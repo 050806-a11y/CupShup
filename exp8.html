@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Shop - Form Validation</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #2e1c16;
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+    h2 {
+      color: #d7a86e;
+      margin-bottom: 20px;
+    }
+    form {
+      background: #3e2723;
+      padding: 20px;
+      border-radius: 12px;
+      display: inline-block;
+      width: 300px;
+      text-align: left;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 6px;
+      outline: none;
+    }
+    input {
+      background: #fff;
+      color: #2e1c16;
+    }
+    button {
+      background: #d7a86e;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #fff;
+      color: #2e1c16;
+    }
+    #error-message {
+      color: #ffb3b3;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  
+  <h2>☕ Book Your Table</h2>
+  
+  <form id="orderForm" onsubmit="return validateForm()">
+    <input type="text" id="name" placeholder="Enter Your Name">
+    <input type="email" id="email" placeholder="Enter Your Email">
+    <input type="tel" id="phone" placeholder="Enter Your Phone Number">
+    <input type="number" id="guests" placeholder="Number of Guests">
+    <button type="submit">Submit</button>
+    <p id="error-message"></p>
+  </form>
+
+  <script>
+    // ===== Form Validation Script =====
+    function validateForm() {
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let phone = document.getElementById("phone").value.trim();
+      let guests = document.getElementById("guests").value.trim();
+      let error = document.getElementById("error-message");
+
+      // Reset error
+      error.innerHTML = "";
+
+      // Name validation
+      if (name === "") {
+        error.innerHTML = "⚠️ Name cannot be empty.";
+        return false;
+      }
+
+      // Email validation
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        error.innerHTML = "⚠️ Please enter a valid email address.";
+        return false;
+      }
+
+      // Phone validation (10 digits)
+      let phonePattern = /^[0-9]{10}$/;
+      if (!phone.match(phonePattern)) {
+        error.innerHTML = "⚠️ Phone number must be 10 digits.";
+        return false;
+      }
+
+      // Guests validation
+      if (guests === "" || guests <= 0) {
+        error.innerHTML = "⚠️ Please enter a valid number of guests.";
+        return false;
+      }
+
+      alert("✅ Booking Successful! Thank you, " + name + ".");
+      return true;
+    }
+  </script>
+
+</body>
+</html>

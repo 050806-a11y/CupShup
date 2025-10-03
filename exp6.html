@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Shop Order</title>
+  <style>
+    body {
+      background: #2e1c16;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    .menu, .discount, #output {
+      background: #3e2723;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px auto;
+      max-width: 400px;
+      text-align: left;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #d7a86e;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { 
+      background: #fff; 
+      color: #2e1c16; 
+    }
+  </style>
+</head>
+<body>
+
+  <h1>☕ Welcome to Our Coffee Shop ☕</h1>
+
+  <!-- Menu -->
+  <div class="menu">
+    <h2>Our Menu</h2>
+    <label><input type="checkbox" value="Latte" data-price="120"> Latte - ₹120</label><br>
+    <label><input type="checkbox" value="Cappuccino" data-price="150"> Cappuccino - ₹150</label><br>
+    <label><input type="checkbox" value="Espresso" data-price="100"> Espresso - ₹100</label><br>
+    <label><input type="checkbox" value="Mocha" data-price="180"> Mocha - ₹180</label><br>
+  </div>
+
+  <!-- Discount Input -->
+  <div class="discount">
+    <h3>Have a Discount Code?</h3>
+    <input type="text" id="discountCode" placeholder="Enter code (eg: COFFEE10)">
+  </div>
+
+  <!-- Button -->
+  <button onclick="placeOrder()">Place Order</button>
+
+  <!-- Output -->
+  <div id="output"></div>
+
+  <script>
+    // Function to calculate bill and show items
+    function placeOrder() {
+      let items = document.querySelectorAll('.menu input[type="checkbox"]');
+      let orderedItems = [];
+      let total = 0;
+
+      // Loop through menu items
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].checked) {
+          let itemName = items[i].value;
+          let itemPrice = parseInt(items[i].getAttribute("data-price"));
+          orderedItems.push(itemName + " - ₹" + itemPrice);
+          total += itemPrice;
+        }
+      }
+
+      // Condition: check if no items selected
+      if (orderedItems.length === 0) {
+        document.getElementById("output").innerHTML = "<p>Please select at least one item.</p>";
+        return;
+      }
+
+      // Check discount code
+      let discountCode = document.getElementById("discountCode").value;
+      let discount = 0;
+      if (discountCode === "COFFEE10") {
+        discount = total * 0.10; // 10% discount
+      }
+
+      // Final bill
+      let finalAmount = total - discount;
+
+      // Display result
+      document.getElementById("output").innerHTML = `
+        <h3>Order Summary</h3>
+        <ul>
+          ${orderedItems.map(item => `<li>${item}</li>`).join("")}
+        </ul>
+        <p><b>Total Bill:</b> ₹${total}</p>
+        ${discount > 0 ? `<p><b>Discount Applied:</b> -₹${discount}</p>` : ""}
+        <p><b>Final Amount:</b> ₹${finalAmount}</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>

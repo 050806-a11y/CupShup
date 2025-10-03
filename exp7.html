@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Coffee Shop - Interactive</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #2e1c16;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 { color: #d7a86e; }
+
+    .menu-item {
+      display: inline-block;
+      background: #3e2723;
+      padding: 20px;
+      margin: 15px;
+      border-radius: 10px;
+      width: 150px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .menu-item:hover {
+      background: #4e342e;
+      transform: scale(1.05); /* hover animation */
+    }
+
+    .btn {
+      background: #d7a86e;
+      color: #2e1c16;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn:hover { background: #fff; }
+
+    #order-summary {
+      margin-top: 30px;
+      background: #3e2723;
+      padding: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>☕ Coffee Shop</h1>
+  <p>Click on an item to add it to your order:</p>
+
+  <div class="menu-item" onmouseover="showHint('Hot and strong!')" onclick="addToOrder('Espresso', 80)">
+    <h3>Espresso</h3>
+    <p>₹80</p>
+    <button class="btn">Order</button>
+  </div>
+
+  <div class="menu-item" onmouseover="showHint('Chilled and sweet!')" onclick="addToOrder('Cold Coffee', 120)">
+    <h3>Cold Coffee</h3>
+    <p>₹120</p>
+    <button class="btn">Order</button>
+  </div>
+
+  <div class="menu-item" onmouseover="showHint('Creamy delight!')" onclick="addToOrder('Cappuccino', 150)">
+    <h3>Cappuccino</h3>
+    <p>₹150</p>
+    <button class="btn">Order</button>
+  </div>
+
+  <button class="btn" onclick="showOffer()">🎁 Show Today’s Offer</button>
+
+  <div id="hint" style="margin:20px; font-style:italic; color:#d7a86e;"></div>
+
+  <div id="order-summary">
+    <h2>Your Order</h2>
+    <ul id="order-list"></ul>
+    <p><strong>Total: ₹<span id="total">0</span></strong></p>
+  </div>
+
+  <script>
+    let total = 0;
+
+    // Add item to order
+    function addToOrder(item, price) {
+      const list = document.getElementById("order-list");
+      const li = document.createElement("li");
+      li.textContent = item + " - ₹" + price;
+      list.appendChild(li);
+
+      total += price;
+      document.getElementById("total").textContent = total;
+    }
+
+    // Show hint when hovering
+    function showHint(message) {
+      document.getElementById("hint").textContent = message;
+    }
+
+    // Show special offer
+    function showOffer() {
+      alert("🎉 Today’s Offer: Get 20% off on orders above ₹300!");
+    }
+  </script>
+</body>
+</html>

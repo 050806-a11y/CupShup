@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<script src="script.js"></script>
+
+<body>
+  <!-- Navbar -->
+  <header>
+    <a href="#" class="logo">☕ Cup Shup</a>
+    <nav class="navbar">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#products">Products</a>
+      <a href="#book">Book Table</a>
+      <a href="#offers">Our offers</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div id="menu-btn">☰</div>
+  </header>
+
+  <!-- Home -->
+  <section class="home" id="home">
+    <div class="content">
+      <h1>Fresh Coffee in the Morning</h1>
+      <p>Start your day with the best coffee in town.</p>
+      <a href="#book" class="btn">Order Now</a>
+    </div>
+
+    <div class="coffee-cup">
+      <img src="C:\Users\yukti\Downloads\s-l1600-removebg-preview.png" alt="Coffee mug">
+      <div class="steam"></div>
+      <div class="steam"></div>
+      <div class="steam"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <h2 class="heading">About Us</h2>
+    <p>We brew coffee with passion and serve happiness in every cup. Our beans are sourced from the finest plantations and roasted to perfection.</p>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu" id="menu">
+    <h2 class="heading">Our Menu</h2>
+    <div class="menu-container">
+      <div class="menu-item">
+        <img src="https://www.acouplecooks.com/wp-content/uploads/2020/10/how-to-make-cappuccino-005.jpg" alt="Cappuccino">
+        <h3>Cappuccino</h3>
+        <p>$4.50</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://gospecialtycoffee.com/medialibrary/2023/07/latte-gospecialtycoffe.jpg" alt="Latte">
+        
+        <h3>Latte</h3>
+        <p>$5.00</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://midwestniceblog.com/wp-content/uploads/2023/06/homemade-mocha-latte.jpg" alt="Mocha">
+        <h3>Mocha</h3>
+        <p>$5.50</p>
+      </div>
+    </div>
+   
+
+  </section>
+  
+
+
+  <!-- Products -->
+  <section class="products" id="products">
+    <h2 class="heading">Our Products</h2>
+    <div class="product-container">
+      <div class="product">
+        <img src="https://cdn.shopify.com/s/files/1/0561/6071/4931/files/buy-coffee-beans.jpg?v=1708682330" alt="Coffee Beans">
+        <h3>Arabica Beans</h3>
+        <p>$12.00 / 500g</p>
+      </div>
+      <div class="product">
+        <img src="https://us.home-appliances.philips/cdn/shop/files/BaristaBrew_LongAmericano_1920x1080_pdp_1500x.jpg?v=1727984512" alt="Coffee Machine">
+        <h3>Espresso Machine</h3>
+        <p>$220.00</p>
+      </div>
+    </div>
+    
+
+  </section>
+
+
+  <!-- Book Table -->
+  <section class="book" id="book">
+    <h2 class="heading">Book a Table</h2>
+    <form action="#">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="date" required>
+      <input type="time" required>
+      <button type="submit" class="btn">Book Now</button>
+    </form>
+  </section>
+  <br> </br>
+  <section id="offers" class="offers">
+  <h2>Our Offers</h2>
+  <div class="menu-container">
+    <div class="menu-item">
+      <img src="images/espresso.jpg" alt="Espresso">
+      <h3>Espresso</h3>
+      <p>₹80</p>
+      <button onclick="addToCart('Espresso', 80)">Order</button>
+    </div>
+    <div class="menu-item">
+      <img src="images/cappuccino.jpg" alt="Cappuccino">
+      <h3>Cappuccino</h3>
+      <p>₹120</p>
+      <button onclick="addToCart('Cappuccino', 120)">Order</button>
+    </div>
+    <div class="menu-item">
+      <img src="images/latte.jpg" alt="Latte">
+      <h3>Latte</h3>
+      <p>₹150</p>
+      <button onclick="addToCart('Latte', 150)">Order</button>
+    </div>
+  </div>
+
+  <!-- Cart / Bill Section -->
+  <div id="cart" class="cart">
+    <h3>Your Order</h3>
+    <ul id="cart-items"></ul>
+    <p id="total">Total: ₹0</p>
+    <button onclick="applyDiscount()">Apply 10% Discount</button>
+  </div>
+</section>
+
+<!-- Link external JS -->
+<script src="script.js"></script>
+
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <h2 class="heading">Contact Us</h2>
+    <p>Email: contact@coffeeshop.com | Phone: +1 234 567 890</p>
+  </section>
+ 
+
+
+  <footer>
+    <p>&copy; 2025 Coffee Shop. All rights reserved.</p>
+  </footer>
+</body>
+<script src="script.js"></script>
+
+</html>
